@@ -32,6 +32,15 @@ export class CrudService {
     );
   }
 
+  // Update
+  UpdateBook(id: any, data: Book): Observable<any> {
+    let API_URL = `${this.REST_API}/update-book/${id}`;
+    return this.httpClient.put(API_URL, data, { headers: this.httpHeaders })
+      .pipe(
+        catchError(this.handleError)
+      );
+  }
+
   // Delete
   DeleteBook(id: any): Observable<any> {
     let API_URL = `${this.REST_API}/delete-book/${id}`;

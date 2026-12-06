@@ -25,16 +25,29 @@ bookRoute.route('/add-book').post((req, res) => {
   })
 })
 
+// Update a book
+bookRoute.route('/update-book/:id').put((req, res) => {
+  Book.findByIdAndUpdate(req.params.id, req.body, { new: true }).then((response) => {
+    console.log('Book updated successfully.');
+    res.status(200).json(response);
+  })
+  .catch((error) => {
+    console.error(`Could not update book: ${error}`);
+  })
+})
+
 // Delete a book
 bookRoute.route('/delete-book/:id').delete((req, res) => {
   console.log(`Preparing to delete: ${req.params.id}`);
   Book.findByIdAndDelete(req.params.id).then(() => {
-    console.lot('Book deleted successfully');
+    console.log('Book deleted successfully');
     res.status(200);
   })
   .catch((error) => {
     console.error(`Could not delete book: ${error}`);
   })
 })
+
+
 
 module.exports = bookRoute;

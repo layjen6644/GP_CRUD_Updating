@@ -3,6 +3,41 @@
       <h2 class="h2">Books List</h2>
     </div>
    
+    <div *ngIf="showEditForm" class="row mt-3">
+      <div class="col-md-6">
+        <h3>Edit</h3>
+        <form [formGroup]="bookForm" (ngSubmit)="onUpdate()">
+          <div class="form-group">
+            <label>ISBN</label>
+            <input type="text" class="form-control" formControlName="isbn">
+          </div>
+          <div class="form-group">
+            <label>Title</label>
+            <input type="text" class="form-control" formControlName="title">
+          </div>
+          <div class="form-group">
+            <label>Author</label>
+            <input type="text" class="form-control" formControlName="author">
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <input type="text" class="form-control" formControlName="description">
+            
+          </div>
+          <div class="form-group">
+            <label>Published Year</label>
+            <input type="text" class="form-control" formControlName="publish_year">
+          </div>
+          <div class="form-group">
+            <label>Publisher</label>
+            <input type="text" class="form-control" formControlName="publisher">
+          </div>
+          <button class="btn btn-primary mt-3" type="submit">Update Book</button>
+          <button class="btn btn-secondary mt-3 ms-2" type="button">Cancel</button>
+        </form>
+      </div>
+    </div>
+
     <div class="table-responsive">
       <table class="table table-bordered">
         <thead>
@@ -23,7 +58,8 @@
             <td>{{book.author}}</td>
             <td>{{book.description}}</td>
             <td class="text-center">
-              <button class="btn btn-sm btn-primary"
+              <button class="btn btn-sm btn-primary me-2"(click)="onEdit(book)">Edit</button>
+              <button class="btn btn-sm btn-danger"
                 (click)="onDelete(book._id)">Delete</button>
             </td>
           </tr>
